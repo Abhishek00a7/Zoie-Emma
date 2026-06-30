@@ -1,0 +1,394 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-alabaster: var(--alabaster);
+  --color-beige: var(--beige);
+  --color-oatmeal: var(--oatmeal);
+  --color-clay: var(--clay);
+  --color-sage: var(--sage);
+  --color-charcoal: var(--charcoal);
+  --color-flax-gold: var(--flax-gold);
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0rem;
+  --alabaster: oklch(0.991 0.002 80);
+  --beige: oklch(0.954 0.012 80);
+  --oatmeal: oklch(0.908 0.018 80);
+  --clay: oklch(0.768 0.038 70);
+  --sage: oklch(0.74 0.04 130);
+  --charcoal: oklch(0.27 0.008 60);
+  --flax-gold: oklch(0.78 0.05 85);
+  --background: oklch(1 0 0);
+  --foreground: var(--charcoal);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--charcoal);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--charcoal);
+  --primary-foreground: oklch(0.991 0.002 80);
+  --secondary: var(--beige);
+  --secondary-foreground: var(--charcoal);
+  --muted: var(--alabaster);
+  --muted-foreground: oklch(0.52 0.012 70);
+  --accent: var(--oatmeal);
+  --accent-foreground: var(--charcoal);
+  --destructive: oklch(0.55 0.18 28);
+  --destructive-foreground: oklch(0.991 0.002 80);
+  --border: oklch(0.9 0.012 75);
+  --input: oklch(0.9 0.012 75);
+  --ring: var(--clay);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: var(--alabaster);
+  --sidebar-foreground: var(--charcoal);
+  --sidebar-primary: var(--charcoal);
+  --sidebar-primary-foreground: var(--alabaster);
+  --sidebar-accent: var(--beige);
+  --sidebar-accent-foreground: var(--charcoal);
+  --sidebar-border: oklch(0.9 0.012 75);
+  --sidebar-ring: var(--clay);
+}
+
+.dark {
+  /* Warm dark palette – deep ink, not cold blue */
+  --alabaster: oklch(0.22 0.012 70);
+  --beige: oklch(0.25 0.016 70);
+  --oatmeal: oklch(0.28 0.018 70);
+  --clay: oklch(0.68 0.04 70);
+  --sage: oklch(0.6 0.04 130);
+  --charcoal: oklch(0.93 0.006 70);
+  --flax-gold: oklch(0.76 0.06 82);
+
+  --background: oklch(0.14 0.01 70);
+  --foreground: oklch(0.93 0.006 70);
+
+  --card: oklch(0.18 0.012 70);
+  --card-foreground: oklch(0.93 0.006 70);
+
+  --popover: oklch(0.18 0.012 70);
+  --popover-foreground: oklch(0.93 0.006 70);
+
+  --primary: oklch(0.88 0.006 70);
+  --primary-foreground: oklch(0.18 0.012 70);
+
+  --secondary: oklch(0.24 0.014 70);
+  --secondary-foreground: oklch(0.88 0.006 70);
+
+  --muted: oklch(0.22 0.012 70);
+  --muted-foreground: oklch(0.62 0.018 70);
+
+  --accent: oklch(0.28 0.018 70);
+  --accent-foreground: oklch(0.93 0.006 70);
+
+  --destructive: oklch(0.65 0.18 28);
+  --destructive-foreground: oklch(0.93 0.006 70);
+
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: var(--flax-gold);
+
+  --chart-1: oklch(0.76 0.06 82);
+  --chart-2: oklch(0.6 0.04 130);
+  --chart-3: oklch(0.68 0.04 70);
+  --chart-4: oklch(0.55 0.12 30);
+  --chart-5: oklch(0.72 0.09 60);
+
+  --sidebar: oklch(0.18 0.012 70);
+  --sidebar-foreground: oklch(0.88 0.006 70);
+  --sidebar-primary: var(--flax-gold);
+  --sidebar-primary-foreground: oklch(0.14 0.01 70);
+  --sidebar-accent: oklch(0.24 0.014 70);
+  --sidebar-accent-foreground: oklch(0.88 0.006 70);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: var(--flax-gold);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.7rem;
+    font-weight: 500;
+  }
+}
+
+/* Intro Loader Keyframe Animations & Classes */
+@keyframes logo-intro {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: blur(4px);
+    letter-spacing: 0.15em;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+    letter-spacing: 0.25em;
+  }
+}
+
+@keyframes progress-bar {
+  0% {
+    width: 0%;
+  }
+  15% {
+    width: 8%;
+  }
+  50% {
+    width: 35%;
+  }
+  75% {
+    width: 75%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loader-exit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+    pointer-events: none;
+  }
+}
+
+.animate-logo-intro {
+  animation: logo-intro 2.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.animate-progress-bar {
+  animation: progress-bar 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.animate-fade-in-up {
+  opacity: 0;
+  animation: fade-in-up 1.5s cubic-bezier(0.25, 1, 0.5, 1) 0.4s forwards;
+}
+
+.animate-loader-exit {
+  animation: loader-exit 0.8s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+/* Luxury Editorial Animations and Classes */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes line-grow {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes text-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 12s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.animate-line-grow {
+  transform-origin: left;
+  animation: line-grow 1.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.animate-text-reveal {
+  animation: text-reveal 1.2s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+}
+
+/* Premium micro-interactions & details */
+.hover-gold-underline {
+  position: relative;
+}
+
+.hover-gold-underline::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--flax-gold);
+  transform-origin: bottom right;
+  transition: transform 0.4s cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+
+.hover-gold-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+.glass-header {
+  background-color: oklch(1 0 0 / 75%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.glass-header-transparent {
+  background-color: transparent;
+  border-color: transparent;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+/* Staggered aspect ratio blocks for editorial grids */
+.asymmetric-item-1 {
+  margin-top: 0;
+}
+
+.asymmetric-item-2 {
+  margin-top: 3rem;
+}
+
+@media (min-width: 1024px) {
+  .asymmetric-item-2 {
+    margin-top: 6rem;
+  }
+}
+
+/* Minimalist Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-clay);
+  border-radius: 3px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-flax-gold);
+}
+
+/* Firefox Support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-clay) transparent;
+}
